@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+</head>
+<body>
+    <h1 style="text-align: center; color: brown;">Student Management System</h1>
+
+{% if edit_student %}
+<h2>Edit Student</h2>
+<form method="post" action="/update/{{ edit_student[0] }}">
+    Name: <input type="text" name="name" value="{{ edit_student[1] }}">
+    Age: <input type="number" name="age" value="{{ edit_student[2] }}">
+    City: <input type="text" name="city" value="{{ edit_student[3] }}">
+    <button type="submit">Update Student</button>
+</form>
+{% else %}
+<h2>Add Student</h2>
+<form method="post" action="/add">
+    Name: <input type="text" name="name">
+    Age: <input type="number" name="age">
+    City: <input type="text" name="city">
+    <button type="submit">Add Student</button>
+</form>
+{% endif %}
+
+
+<hr>
+
+<h2>Student List</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>City</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s[0] }}</td>
+        <td>{{ s[1] }}</td>
+        <td>{{ s[2] }}</td>
+        <td>{{ s[3] }}</td>
+        <td>
+            <a href="/edit/{{ s[0] }}">Edit</a> |
+            <a href="/delete/{{ s[0] }}" onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+<br><br>
+<a href="/export/csv">Export to CSV</a> |
+<a href="/export/excel">Export to Excel</a>
+</body>
+</html>
